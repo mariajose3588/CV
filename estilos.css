@@ -1,6 +1,8 @@
 /* =═══════════════════════════════════════════════════════════════════════
    VARIABLES CSS PARA EL SOPORTE DE TEMAS (MODO CLARO POR DEFECTO)
    ═══════════════════════════════════════════════════════════════════════ */
+/*CSS para mi CV online*/
+
 :root {
     /* El selector :root representa la raíz de la página (<html>) y es el
        lugar ideal para declarar variables globales heredables en cascada */
