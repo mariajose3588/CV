@@ -1,0 +1,470 @@
+/* =═══════════════════════════════════════════════════════════════════════
+   VARIABLES CSS PARA EL SOPORTE DE TEMAS (MODO CLARO POR DEFECTO)
+   ═══════════════════════════════════════════════════════════════════════ */
+:root {
+    /* El selector :root representa la raíz de la página (<html>) y es el
+       lugar ideal para declarar variables globales heredables en cascada */
+    --bg-body: #f8f9fa;
+    --bg-section-alt: #ffffff;
+    --text-main: #212529;
+    --text-secondary: #6c757d;
+    --card-bg: #f8f9fa;
+    --card-border: #447A9C;
+    --navbar-bg: #212529;
+    --hero-gradient: linear-gradient(135deg, #E63746 0%, #447A9C 100%);
+    --contact-bg: #1D3658;
+    --contact-card: rgba(255,255,255,0.15); /* Uso de canal Alfa para opacidad (15%) */
+    --contact-card-border: rgba(255,255,255,0.3);
+    --footer-bg: #212529;
+    --badge-exp-bg: #F2FAEF;
+    --badge-exp-text: #1D3658;
+    --list-group-bg: transparent;
+}
+
+/* Sobreescritura de las variables globales cuando se activa el modo oscuro */
+body.dark-mode {
+    /* Al cambiar el valor de las variables aquí, todos los selectores de abajo
+       que las usen mediante var() se actualizarán automáticamente en la interfaz */
+    --bg-body: #0f172a; /* Azul-gris oscuro profundo */
+    --bg-section-alt: #1e293b;
+    --text-main: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --card-bg: #3f5272;
+    --card-border: #E63746;
+    --navbar-bg: #6f151d;
+    --hero-gradient: linear-gradient(135deg, #6f151d 0%, #1e293b 100%);
+    --contact-bg: #6f151d;
+    --contact-card: rgba(30, 41, 59, 0.7);
+    --contact-card-border: rgba(255, 255, 255, 0.1);
+    --footer-bg: #020617;
+    --badge-exp-bg: #1e293b;
+    --badge-exp-text: #f8fafc;
+}
+
+/* =═══════════════════════════════════════════════════════════════════════
+   ESTILOS BASE DEL DOCUMENTO
+   ═══════════════════════════════════════════════════════════════════════ */
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    /* La transición suaviza el cambio de color de fondo e interpolación al alternar el modo */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h5 {
+    color: var(--text-main);
+    transition: color 0.3s ease;
+}
+
+.card-exp h5 {
+    color: var(--text-main);
+}
+
+/* ── SECCIÓN DE BIENVENIDA (HERO) ── */
+#hero {
+    background: var(--hero-gradient);
+    color: #ffffff;
+    padding: 100px 0 80px; /* Estructura interna alta para destacar la portada */
+}
+
+#hero .badge-rol {
+    background-color: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em; /* Aumenta el espaciado horizontal de las letras */
+    padding: 6px 14px;
+    border-radius: 50px; /* Crea un botón con bordes completamente redondeados */
+}
+
+#hero h1 {
+    /* clamp() define un tamaño responsivo dinámico: mínimo 2rem, ideal 5% del ancho de pantalla, máximo 3.4rem */
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#hero .lead {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 650px; /* Limita el ancho del párrafo para mejorar la legibilidad visual */
+}
+
+.hero-stats-card {
+    background-color: #ffffff;
+    color: #212529;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── SECCIÓN SOBRE MÍ ── */
+#sobre-mi {
+    background-color: var(--bg-body);
+    padding: 80px 0;
+    transition: background-color 0.3s ease;
+}
+
+#sobre-mi .icono-cert {
+    font-size: 1.4rem;
+    color: #A7DADC;
+}
+
+/* El uso de !important asegura sobreescribir las utilidades nativas de Bootstrap */
+.badge-personalizado {
+    background-color: #447A9C !important;
+    color: #ffffff !important;
+}
+
+.bg-personalizado {
+    background-color: #E63746 !important;
+    color: #ffffff !important;
+}
+
+/* ── SECCIÓN EXPERIENCIA ── */
+#experiencia-profesional {
+    background-color: var(--bg-section-alt);
+    padding: 80px 0;
+    transition: background-color 0.3s ease;
+}
+
+.card-exp {
+    /* Simula una línea de tiempo usando el borde izquierdo de la tarjeta */
+    border-left: 4px solid #447A9C;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    background-color: var(--card-bg);
+    padding: 24px;
+    /* Agrupa múltiples transiciones para animar cambios de tamaño y color coordinados */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.badge-experiencia {
+    background-color: #F2FAEF !important;
+    color: #1D3658 !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── SECCIÓN CONTÁCTAME ── */
+#contactame {
+    background-color: var(--contact-bg);
+    color: #ffffff;
+    padding: 80px 0;
+    transition: background-color 0.3s ease;
+}
+
+#contactame a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+#contactame a:hover {
+    text-decoration: underline;
+}
+
+#contactame .card-contacto {
+    background-color: var(--contact-card);
+    border: 1px solid var(--contact-card-border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+#contactame .card-contacto i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block; /* Obliga al icono a comportarse como bloque para respetar el margen inferior */
+}
+
+/* ── PIE DE PÁGINA (FOOTER) ── */
+footer {
+    background-color: #212529;
+    color: #adb5bd;
+    padding: 28px 0;
+    font-size: 0.875rem;
+    transition: background-color 0.3s ease;
+}
+
+/* ── UTILIDADES DE SECCIÓN ── */
+.section-title {
+    font-weight: 700;
+    font-size: 1.9rem;
+    margin-bottom: 0.4rem;
+    transition: color 0.3s ease;
+}
+
+.section-divider {
+    width: 50px;
+    height: 4px;
+    background-color: #F2FAEF;
+    border: none;
+    border-radius: 2px;
+}
+
+/* =═══════════════════════════════════════════════════════════════════════
+   NUEVAS ANIMACIONES Y TRANSICIONES VISUALES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Desplazamiento Suave Nativo */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Clase de estado base para la animación de Scroll (Gestionada con JS) */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px); /* Posiciona el elemento 30px más abajo inicialmente */
+    transition: all 0.8s ease-out; /* 'ease-out' desacelera al final para un efecto orgánico */
+}
+
+/* Estado activo inyectado cuando el scroll alcanza el contenedor */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0); /* Devuelve el elemento a su posición estructural original */
+}
+
+/* --- Fotogramas Clave (Keyframes) de Entrada Inicial --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px); /* Viene levemente desde la izquierda */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Asignación de Animaciones Directas en el Hero */
+#hero h1 {
+    animation: fadeInRight 0.8s ease-out forwards; /* 'forwards' mantiene las propiedades del fotograma final */
+}
+
+#hero .lead {
+    animation: fadeInRight 0.8s ease-out 0.2s forwards; /* Contiene un desfase (delay) de 0.2s */
+    opacity: 0;
+}
+
+#hero .btn {
+    animation: fadeInUp 0.6s ease-out 0.4s forwards; /* Desfase de 0.4s */
+    opacity: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efectos flotantes al pasar el mouse por los botones del Hero */
+#hero .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#hero .col-lg-4 {
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+/* Efectos en Enlaces de Navegación */
+.nav-link {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-link:hover:not(.disabled) {
+    transform: translateY(-2px);
+}
+
+/* Efectos de Elevación al pasar el mouse por las Tarjetas */
+.card-exp:hover {
+    transform: scale(1.02); /* Aumenta sutilmente el tamaño de la tarjeta un 2% */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+    border-left-color: #E63746; /* Cambia el color del timeline lateral */
+}
+
+.card-contacto:hover {
+    background-color: rgba(255,255,255,0.25);
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.5);
+}
+
+/* Animación de desplazamiento interno en la lista de certificaciones */
+.list-group-item {
+    transition: background-color 0.3s ease, padding-left 0.3s ease;
+}
+
+.list-group-item:hover {
+    background-color: rgba(0,0,0,0.02) !important;
+    padding-left: 10px !important; /* Mueve sutilmente el texto hacia la derecha */
+}
+
+/* Animación infinita pulsante para la Insignia del Rol */
+.badge-rol {
+    background: #447A9C;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    animation: pulse-subtle 2s infinite; /* Corre en bucle de forma infinita */
+}
+
+@keyframes pulse-subtle {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); } /* Expansión imperceptible para simular latido */
+    100% { transform: scale(1); }
+}
+
+/* --- Animación de Efecto de Escritura (Typing) de la Marca --- */
+.typing-container {
+    display: inline-flex;
+    align-items: center;
+}
+
+.typing-text {
+    overflow: hidden; /* Oculta los caracteres antes de ser revelados por el ancho */
+    white-space: nowrap; /* Evita que el texto salte de línea durante la animación */
+    border-right: 3px solid #fff; /* Simula la barra vertical del cursor */
+    width: 0;
+    /* Combina la animación de revelado de ancho y el parpadeo del cursor */
+    animation:
+            typing 2s steps(7, end) forwards, /* 'steps(7)' corta el avance de forma segmentada según las letras de <MJFN /> */
+            blink 0.8s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: #fff }
+}
+
+/* Soporte para Accesibilidad: Reduce o apaga animaciones si el usuario lo configuró en su SO */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Estilo del Botón de Cambio de Tema */
+.theme-toggle {
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.theme-toggle:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); }
+.theme-toggle:active { transform: scale(0.9); }
+.theme-toggle i { font-size: 1.25rem; }
+
+.text-secondary { color: var(--text-secondary) !important; transition: color 0.3s ease; }
+
+/* ── ESTILOS DEL DROPDOWN DE IDIOMA ── */
+.lang-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.lang-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.lang-toggle::after {
+    margin-left: 0.25em;
+    vertical-align: 0.255em;
+}
+
+.dropdown-menu {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Sombra difuminada suave para dar profundidad */
+}
+
+/* Forzados de Color específicos para Componentes en Modo Oscuro */
+body.dark-mode .hero-stats-card { background-color: var(--bg-section-alt) !important; color: var(--text-main) !important; border: 1px solid rgba(255,255,255,0.05); }
+body.dark-mode .list-group-item { color: var(--text-main); border-color: rgba(255,255,255,0.1); background-color: transparent; }
+body.dark-mode .border-bottom { border-bottom-color: rgba(255,255,255,0.1) !important; }
+body.dark-mode .text-muted { color: #94a3b8 !important; }
+
+/* =═══════════════════════════════════════════════════════════════════════
+   DISEÑO RESPONSIVO (MEDIA QUERIES)
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 991.98px) {
+    /* Ajustes específicos para resoluciones menores a laptops (tabletas y móviles) */
+    .navbar-collapse {
+        background: var(--navbar-bg);
+        padding: 1rem;
+        border-radius: 0 0 12px 12px; /* Redondea las esquinas inferiores del menú desplegable */
+    }
+    .section-title { font-size: 1.5rem; }
+    .display-4 { font-size: 2.2rem; }
+}
+
+
+
+/*Acá vamos a darle estilo directamente a las ETIQUETAS HTML
+body {
+    font-family: 'Inter', sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #f9fafb;
+    color: #111827;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 0.2rem; }
+h2 { font-size: 1.5rem; color: #4b5563; font-weight: 500; } */
+
+
+
+/*Dar estilos por CLASSES*/
+
+   /* .titulos-secciones {
+        color:aquamarine;
+        border-bottom: 2xp solid aquamarine;
+        border-radius: 30px;
+        align-items: center;
+    }
+
+    .contenedor-seccion {
+        max-width: 900px;
+        border: 3px solid aquamarine;
+        margin: 20px auto;
+        padding: 0 20px;
+    }*/
+
+/*Dar estilos por IDENTIFICADORES */
+    /*#principal {
+        background-color: white;
+        text-align: center;
+    }*/
+
